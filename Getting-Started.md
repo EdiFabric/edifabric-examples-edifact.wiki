@@ -1,5 +1,5 @@
 1. First, install NuGet. Then, install ediFabric.Framework from the package manager console: 
-`PM> Install-Package ediFabric.Framework`
+    PM> Install-Package ediFabric.Framework
 2. Purchase or handcraft the classes needed for parsing and generation.
 3. Add the selected classes to a project in your Visual Studio solution and add a reference to that project.
 4. Update the *.config file to point to the assembly name of the project where you added the classes:
