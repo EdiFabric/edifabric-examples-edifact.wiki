@@ -1,0 +1,1 @@
+EdiFabric Framework is a simple to use component for parsing and generating EDI documents.
