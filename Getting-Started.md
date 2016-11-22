@@ -17,3 +17,5 @@
     `<appSettings>`  
     `<add key="EdiFabric.XsdAssemblyName" value="YourXSDAssemblyName"/>`  
     `</appSettings>`
+
+**Note:** Class files and XSD files can both be added to the same project, or to an existing project as well. They can only be added to the root level of the project and not into project subfolders.
