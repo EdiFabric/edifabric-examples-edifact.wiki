@@ -6,10 +6,14 @@
 3. Add the selected classes to a project in your Visual Studio solution and add a reference to that project.
 4. Update the *.config file to point to the assembly name of the project where you added the classes:
 
-  `<appSettings><add key="EdiFabric.RulesAssemblyName" value="YourRulesAssemblyName"/></appSettings>`
+    `<appSettings>`  
+      `<add key="EdiFabric.RulesAssemblyName" value="YourRulesAssemblyName"/>`  
+    `</appSettings>`
 
 5. Add the selected XSD files to a project in your Visual Studio solution and add a reference to that project.
 6. Set the Build Action of each XSD file to Embedded Resource.
 7. Update the *.config file to point to the assembly name of the project where you added the XSD files:  
 
-  `<appSettings><add key="EdiFabric.XsdAssemblyName" value="YourXSDAssemblyName"/></appSettings>`
+    `<appSettings>`  
+    `<add key="EdiFabric.XsdAssemblyName" value="YourXSDAssemblyName"/>`  
+    `</appSettings>`
