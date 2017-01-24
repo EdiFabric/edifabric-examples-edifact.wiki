@@ -20,6 +20,6 @@ EdiFabric allows for EDI documents to be:
 The objects must be instances of any class that adheres to our own EDI rules meta-format mentioned above.
 For example, to support EDI invoice of a particular version, a class defining the rules for that invoice and version must be created following our meta-format guide. There can be only one class in a file.
 
-We have a collection of pre-built such classes which cover most of the officially published rules by ASC X12 and UNECE EDIFACT. The packages can be purchased from www.edifabric.com and are distributed under the MIT license.
+We have a collection of pre-built such classes which cover most of the officially published rules by ASC X12 and UNECE EDIFACT. The packages can be purchased from www.edifabric.com and are distributed under the LGPLv3T license.
 
 The supported .NET version is 4.5 and above.
