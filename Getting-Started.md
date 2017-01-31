@@ -25,7 +25,7 @@ You can store your classes or XSD files across multiple projects. In this case, 
 `Func<MessageContext, Assembly> RulesAssembly`  
 This delegate takes MessageContext and returns the Assembly. The MessageContext contains properties extracted from the EDI document, such as Format (X12 or Edifact or else), Version (004010 or D97B), Tag (810 or INVOIC) and the name of the XSD file, which is a combination of these (EF_X12_004010_810.xsd or EF_EDIFACT_D97B_INVOIC.xsd) 
    
-2. **EDI spec namespaces**
+2. **EDI spec namespaces**  
 You are allowed to change the prefix of the EDI Spec namespaces (the C# classes). This is will allow you to conform to any naming convention you might have in place. This is the only thing that can be customised so ensure that no other changes were accidentally made, otherwise the spec will be rendered invalid. The namespace format is defined as:   
 **{prefix}.{format}{version}{tag}**  
 where: 
@@ -33,6 +33,8 @@ where:
 {format} is X12 or EDIFACT  
 {version} is the EDI document version  
 {tag} is the EDI document tag (or message ID)  
+
+Once you had changed the prefix and rebuilt the assembly, the new prefix needs to be passed either as a string (when storing all classes in a single project) or as a delegate (when storing the classes in multiple assemblies) to EdiReader.
 
 
   
