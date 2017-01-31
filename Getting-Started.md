@@ -22,7 +22,7 @@ Add the selected XSD files to a project in your Visual Studio solution and add a
 
    1. **Multiple assemblies or external storage**  
 Add the selected XSD files to multiple projects in your Visual Studio solution and add references to these projects.  
-Set the Build Action of each XSD file to Embedded Resource. You can also store the XSD file in an external database or elsewhere. When validating EDI documents you must wrap the following delegate:  
+Set the Build Action of each XSD file to Embedded Resource. You can also store the XSD files in an external database or elsewhere. When validating EDI documents you must wrap the following delegate:  
 `Func<MessageContext, Stream> XsdStream`  
 This delegate takes MessageContext and returns the XSD as a Stream. This way you can tackle the large size of the XSD files by implementing an efficient way of retrieving them.
 
