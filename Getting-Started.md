@@ -11,7 +11,7 @@ Add the selected classes to a project in your Visual Studio solution and add a r
 When reading EDI documents, the name of the project must be passed in as a parameter and will be used by the framework to resolve the assembly. 
 
    1. **Multiple assemblies**  
-Add the selected classes to multiple projects in your Visual Studio solution and add references to these projects. When reading EDI documents you must provide a delegate that specifies the following:  
+Add the selected classes to multiple projects in your Visual Studio solution and add references to these projects. When reading EDI documents you must wrap the following delegate:  
 `Func<MessageContext, Assembly> RulesAssembly`  
 This delegate takes MessageContext and returns an Assembly. The MessageContext contains properties extracted from the EDI document, such as Format (X12 or Edifact or else), Version (004010 or D97B), Tag (810 or INVOIC) and the name of the XSD file, which is a combination of these (EF_X12_004010_810.xsd or EF_EDIFACT_D97B_INVOIC.xsd) 
 
@@ -22,7 +22,7 @@ Add the selected XSD files to a project in your Visual Studio solution and add a
 
    1. **Multiple assemblies or external storage**  
 Add the selected XSD files to multiple projects in your Visual Studio solution and add references to these projects.  
-Set the Build Action of each XSD file to Embedded Resource. You can also store the XSD file in an external database or elsewhere. When validating EDI documents you must provide a delegate that specifies the following:  
+Set the Build Action of each XSD file to Embedded Resource. You can also store the XSD file in an external database or elsewhere. When validating EDI documents you must wrap the following delegate:  
 `Func<MessageContext, Stream> XsdStream`  
 This delegate takes MessageContext and returns the XSD as a Stream. This way you can tackle the large size of the XSD files by implementing an efficient way of retrieving them.
 
