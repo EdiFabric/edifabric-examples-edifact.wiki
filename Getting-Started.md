@@ -1,3 +1,5 @@
+### Single project
+ 
 1. First, install NuGet. Then, install ediFabric.Framework from the package manager console: 
 
   `PM> Install-Package ediFabric.Framework`
@@ -12,4 +14,8 @@
 When reading or validating an EDI document, the name of the project will be passed in as a parameter. The name of the project will be used by the framework to resolve the assembly. 
 
 **Note:** The framework resolves the assemblies by calling `System.Reflection.Assembly.Load`. You can supply compiled assemblies on the fly, without a project reference, by either dropping them to the GAC or to an [assembly load path](https://msdn.microsoft.com/en-us/library/yx7xezcf.aspx).
+
+ediFabric Framework is signed with our internal key which is not included with the source code.
+
+
   
