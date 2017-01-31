@@ -9,7 +9,7 @@
 
 **Note:** Class files and XSD files can both be added to the same project, or to an existing project as well. They can only be added to the root level of the project and not into project subfolders.
 
-6. When reading or validating an EDI document, the name of the project will be passed in as a parameter. The name of the project will be used by the framework to resolve the assembly. 
+When reading or validating an EDI document, the name of the project will be passed in as a parameter. The name of the project will be used by the framework to resolve the assembly. 
 
 **Note:** The framework resolves the assembly by calling `System.Reflection.Assembly.Load`. You can supply compiled assemblies on the fly, without project reference, by either dropping them to the GAC or to an [assembly load path](https://msdn.microsoft.com/en-us/library/yx7xezcf.aspx).
   
