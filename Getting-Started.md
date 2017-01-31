@@ -13,7 +13,7 @@ When reading EDI documents, the name of the project must be passed in as a param
    1. **Multiple assemblies**  
 Add the selected classes to multiple projects in your Visual Studio solution and add references to these projects. When reading EDI documents you must wrap the following delegate:  
 `Func<MessageContext, Assembly> RulesAssembly`  
-This delegate takes MessageContext and returns an Assembly. The MessageContext contains properties extracted from the EDI document, such as Format (X12 or Edifact or else), Version (004010 or D97B), Tag (810 or INVOIC) and the name of the XSD file, which is a combination of these (EF_X12_004010_810.xsd or EF_EDIFACT_D97B_INVOIC.xsd). 
+This delegate takes MessageContext and returns an Assembly. The **MessageContext** contains properties extracted from the EDI document, such as Format (X12 or Edifact or else), Version (004010 or D97B), Tag (810 or INVOIC) and the name of the XSD file, which is a combination of these (EF_X12_004010_810.xsd or EF_EDIFACT_D97B_INVOIC.xsd). 
 
 1.  **Add the XSD files to**:  
 
