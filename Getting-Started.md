@@ -45,7 +45,8 @@ where:
 {tag} is the EDI document tag (or message ID)  
 
 Change the {prefix} to anything you want. After you had changed it and rebuilt the assembly, the new prefix needs to be passed in either as a string (when storing all classes in a single project) or as a delegate (when storing the classes in multiple assemblies). It uses a similar delegate as for the assembly:  
-`Func<MessageContext, string> RulesNamespacePrefix` 
+`Func<MessageContext, string> RulesNamespacePrefix`  
+which resolves the prefix string based on the information in the MessageContext. 
 
 
   
