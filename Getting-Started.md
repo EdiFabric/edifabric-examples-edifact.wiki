@@ -22,6 +22,6 @@ ediFabric Framework is signed with our internal key which is not included with t
 You can store your classes or XSD files across multiple projects. In this case, you will need to provide a delegate when reading or validating that specifies the following:  
 1. Reading  
 `Func<MessageContext, Assembly> RulesAssembly`  
-This delegate takes MessageContext and returns the Assembly. The MessageContext contains all available properties extracted from the EDI document, such as Format (X12 or Edifact or else), Version (004010 or D97B), Tag (810 or INVOIC) and the name of the XSD file, which is a combination of these (EF_X12_004010_810.xsd or EF_EDIFACT_D97B_INVOIC.xsd)
+This delegate takes MessageContext and returns the Assembly. The MessageContext contains properties extracted from the EDI document, such as Format (X12 or Edifact or else), Version (004010 or D97B), Tag (810 or INVOIC) and the name of the XSD file, which is a combination of these (EF_X12_004010_810.xsd or EF_EDIFACT_D97B_INVOIC.xsd)
 
   
