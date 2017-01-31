@@ -38,7 +38,7 @@ This delegate takes MessageContext and returns the XSD as a Stream. This way you
 
 You are allowed to change the prefix of the EDI Spec namespaces (the C# classes) in case you want to conform to a naming convention you might have in place. This is the only thing that can be customised in the specs, so ensure that no other changes were accidentally made, otherwise the spec will be rendered invalid. The namespace format is defined as:   
 **{prefix}.{format}{version}{tag}**  
-where: 
+where:   
 {prefix} is a free string (_EdiFabric.Rules_ by default)  
 {format} is X12 or EDIFACT  
 {version} is the EDI document version  
