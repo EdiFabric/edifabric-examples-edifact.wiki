@@ -52,6 +52,6 @@ The common base for all formats is the structure of an EDI document, which can b
 
 [[https://github.com/DonZoeggerle/ediFabric/blob/master/edispec.png|alt=octocat]]
 
- Additional info can be found here:
-[Wikipedia](https://en.wikipedia.org/wiki/Electronic_data_interchange)
-[Edi Basics](http://www.edibasics.co.uk/)
+ Additional info can be found here:  
+[Wikipedia](https://en.wikipedia.org/wiki/Electronic_data_interchange)  
+[Edi Basics](http://www.edibasics.co.uk/)  
