@@ -1,6 +1,6 @@
 ## Introduction
 
-EDI documents were designed to be machine readable and therefore they must adhere to a standard format. Although the roots of EDI date back to the 50's and 60's and generally EDI can be considered a 'legacy', there are multiple EDI formats still in use today (>5000 in fact).
+EDI documents were designed to be machine readable and therefore they must adhere to a standard format. Although the roots of EDI date back to the 50's and 60's and although EDI is considered to be 'legacy', there are multiple EDI formats still in use today (>5000 in fact).
 
 [[https://github.com/DonZoeggerle/ediFabric/blob/master/edistructure.png|alt=octocat]]
   
