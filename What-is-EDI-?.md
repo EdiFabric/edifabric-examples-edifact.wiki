@@ -23,7 +23,7 @@ The common base for all formats is the structure of an EDI document, which can b
 
 ### Group
 
-* A transaction set group (or a functional group) is a grouping of identical transaction sets and can only contain transactions sets of the same type.
+* A transaction set group (or a functional group) is a grouping of identical transaction sets and can only contain transaction sets of the same type.
 * Each group begins with a header segment and ends with a trailer segment.
 * Groups are not mandatory for Edifact but are mandatory for X12.
 * Each group header contains information about the type or version of the transaction sets it contains.
