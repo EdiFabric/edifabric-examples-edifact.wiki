@@ -11,8 +11,8 @@ EdiFabric uses its own format to represent EDI specs. This can be viewed as a me
 
 EdiFabric allows for EDI documents to be:
 * read into .NET objects  
-* created from .NET objects
-* validated according to their specs
+* create from .NET objects
+* validate according to their specs
 
 The .NET objects are instances of the classes represented by our own meta-format mentioned above.
 For example, to support an EDI invoice of a particular version, the corresponding class must be present. There can be only one class in a file.
