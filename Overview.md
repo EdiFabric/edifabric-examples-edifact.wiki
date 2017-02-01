@@ -3,7 +3,7 @@ It is distributed as a NuGet package consisting of a single DLL file.
 
 The purpose of the framework is to isolate the complexity of the EDI syntax and provide a friendly wrapper for manipulating EDI documents.
 
-EdiFabric is intended for everyone building their own\inhouse EDI applications. It can be integrated into new or existing business application to play the role of an adapter to\from EDI syntax. 
+EdiFabric is intended for everyone building their own\inhouse EDI applications. It can be integrated into new or existing business applications to play the role of an adapter to\from EDI syntax. 
 
 In the EDI world, each business transaction is defined with an EDI spec (or EDI schema, or EDI rules). There is no common format for defining these rules, the closest to it would be the open SEF format, which is not actively supported anymore to my best understanding. Each EDI rule describes a particular business document, e.g. an invoice or a purchase order and is tied up to a version. The governing bodies of the two most popular EDI formats, X12 and EDIFACT are ASC and UNECE respectively, and they release new versions of the rules once or twice per year.
 
