@@ -45,6 +45,8 @@ The common base for all formats is the structure of an EDI document, which can b
 * Each segment contains data elements, which can be composite groupings of data, or just the data, separated by delimiters. There are specific rules for inclusion, omitting and repetition.
 * The hierarchy of a transaction set is achieved with the use of loops. Each loop starts with a mandatory segment.
 
+### Sample EDI spec
 
+![](http://www.edifabric.com/images/edispec.png)
 
  
