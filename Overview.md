@@ -1,7 +1,7 @@
 EdiFabric Framework is a simple to use API for reading, creating from scratch and validating of EDI documents.
 It is distributed as a NuGet package consisting of a single DLL file.
 
-The purpose of the framework is to isolate the complexity of the EDI syntax and provide a friendly wrapper for manipulating EDI documents.
+The purpose of the framework is to isolate the complexity of the EDI syntax and to provide a friendly wrapper for manipulating EDI documents.
 
 EdiFabric is intended for everyone building their own\inhouse EDI applications. It can be integrated into new or existing business applications to play the role of an adapter to\from EDI syntax. 
 
