@@ -47,6 +47,6 @@ The common base for all formats is the structure of an EDI document, which can b
 
 ### Sample EDI spec
 
-![](http://www.edifabric.com/images/edispec.png)
+![](www.edifabric.com/images/edispec.png)
 
  
