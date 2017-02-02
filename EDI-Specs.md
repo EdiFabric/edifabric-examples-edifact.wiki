@@ -2,7 +2,7 @@ In the EDI world, each business transaction is defined with an EDI spec (or EDI 
 
 EdiFabric uses its own format to represent the EDI specs and it is an extension to [ISO/TS 20625](https://www.iso.org/obp/ui/#iso:std:iso:ts:20625:ed-1:v1:en). The specification can be downloaded from [here](http://edifabric.com/files/rulesdiy.pdf).  
 
-### Excerpt from an EDI spec 
+### Excerpt from a sample EDI spec 
 
 [[https://github.com/DonZoeggerle/ediFabric/blob/master/edispec.png|alt=octocat]]  
 
