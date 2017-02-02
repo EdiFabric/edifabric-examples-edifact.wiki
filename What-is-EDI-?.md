@@ -46,6 +46,10 @@ The common base for all formats is the structure of an EDI document, which can b
 * Each transaction set represents a hierarchical structure, described in a document referred to as an EDI spec. These specs are standard across all trading partners.
 * Sometimes, trading partners can deviate from a standard version and create their own EDI specs to match their own means. This is referred to as a dialect of the standard version.
 * Each segment contains data elements, which can be composite groupings of data, or just the data, separated by delimiters. There are specific rules for inclusion, omitting and repetition.
-* The hierarchy of a transaction set is achieved with the use of loops. Each loop starts with a mandatory segment.
+* The hierarchy of a transaction set is achieved with the use of loops. Each loop starts with a mandatory segment.  
+
+Additional info can be found here:  
+[Wikipedia](https://en.wikipedia.org/wiki/Electronic_data_interchange)  
+[Edi Basics](http://www.edibasics.co.uk/) 
 
  
