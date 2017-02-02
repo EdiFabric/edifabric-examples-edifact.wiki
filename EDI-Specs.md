@@ -11,7 +11,7 @@ ediFabric provides a collection of ready to use and standard compliant specs cov
 The internal meta-format is very simple and allows you to create specs in no time. Each spec is split across two parts and in two different files. Each file is fully stand-alone and has no external dependencies. This ensures that changes to a spec do not affect any of the others and they can be deployed and updated separately.  
 
 * C# File  
-The first file contains the C# classes that represent the syntax structure of an EDI Spec, e.g. the hierarchy of a transaction set, the sequence in which the segments can appear (as opposed to the sequence in which they must appear) and the position of the data within a segment. This subset of information is sufficient for being able to read and create messages but it does not ensure that the data is valid or if the message is structurally correct. 
+The first file contains the C# classes that represent loosely the syntax structure of an EDI Spec, e.g. the hierarchy of a transaction set, the sequence in which the segments can appear (as opposed to the sequence in which they must appear) and the position of the data within a segment. This subset of information is sufficient for being able to read and create messages but it does not ensure that the data is valid or if the message is structurally correct. 
 
 * XSD file  
 The second file contains an XSD that also represents the syntax structure of an EDI spec but in a more comprehensive way. It contains information such as how many times the same segment can repeat, whether segments are mandatory, the type and length of the data and any system codes. All of this ensures that any transaction set adheres to its spec.  
