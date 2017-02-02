@@ -18,7 +18,7 @@ The second file contains an XSD that also represents the syntax structure of an 
 
 The reason for having two files per EDI spec is to increase performance and to be able to parse transaction sets even if they are only partially correct. Pure C# classes would require extra work to be able to represent such a hierarchical structure as they lack the out-of-the-box tooling, whereas XSD is fully equipped for that.  
 
-ASC and UNECE offer their official EDI specs as XSD as well, you can take a look here [X12](http://store.x12.org/store/healthcare-4050-5010-tr3-schemas) and [Edifact](https://www.unece.org/cefact/xml_schemas/index.html)  
+ASC and UNECE offer their official EDI specs as XSD as well, you can take a look here for [X12](http://store.x12.org/store/healthcare-4050-5010-tr3-schemas) and [Edifact](https://www.unece.org/cefact/xml_schemas/index.html)  
 
 All of the C# classes are auto-generated from the XSD files and therefore if a change needs to be made, only the XSD file is amended and the C# is then re-generated out of it.
 
