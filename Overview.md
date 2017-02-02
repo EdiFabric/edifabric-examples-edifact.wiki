@@ -5,11 +5,11 @@ The purpose of the framework is to isolate the complexity of the EDI syntax and 
 
 EdiFabric is intended for everyone building their own\inhouse EDI applications. It can be integrated into new or existing business applications to play the role of an adapter to\from EDI syntax. 
 
-EdiFabric allows for EDI documents to be:
+EdiFabric allows EDI documents to be:
 * read into .NET objects  
 * created from .NET objects
 * validated according to their specs
-* generate technical, functional and implementation acknowledgements (commercial plugin)
+* acknowledged with technical, functional and implementation acknowledgements (commercial plugin)
 
 The .NET objects are instances of the classes represented by our own meta-format.
 For example, to support an EDI invoice of a particular version, the corresponding class must be present. There can be only one class in a file.  
