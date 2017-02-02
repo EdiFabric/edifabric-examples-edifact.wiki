@@ -22,6 +22,6 @@ ASC and UNECE offer their official EDI specs as XSD as well, you can take a look
 
 All of the C# classes are auto-generated from the XSD files and therefore if a change needs to be made, only the XSD file is amended and the C# is then re-generated out of it.
 
-The classes and XSD adhere to the official standard EDI specs, but being just C# and XSD files they can be amended so fit any custom trading partner dialect. This is important to allow exchanging EDI documents with every partner regardless of whether they use the standard rules or their proprietary ones.
+The classes and XSD adhere to the official standard EDI specs, but being just C# and XSD files they can be amended to fit any custom trading partner dialect. This is important to allow exchanging EDI documents with every partner regardless of whether they use the standard rules or their proprietary ones.
 
 
