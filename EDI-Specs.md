@@ -6,6 +6,4 @@ EdiFabric uses its own format to represent the EDI specs and is an extension to 
 
 [[https://github.com/DonZoeggerle/ediFabric/blob/master/edispec.png|alt=octocat]]
 
- Additional info can be found here:  
-[Wikipedia](https://en.wikipedia.org/wiki/Electronic_data_interchange)  
-[Edi Basics](http://www.edibasics.co.uk/) 
+
