@@ -1,0 +1,35 @@
+### Overview  
+
+Reading EDI documents allows you to access the data they contain as typed objects, which are instances of their respective EDI Spec classes.   
+
+ediFabric reads byte by byte from the incoming stream and probes for interchange headers, ISA or UNA\UNB, depending on the standard. Having found a match, it will then probe it further according to its structure, until a valid segment terminator is found. ISA and UNA segments contain all of the separators used in the envelope. When no UNA is present, the default separators for Edifact will be loaded.  
+
+Once a valid interchange header segment is found and a valid set of separators is loaded the parsing of the document begins. ediFabric supports multiple interchanges in a file therefore it will always probe for interchange headers and will load new separators if one is found. This allows not only to read files with multiple interchanges but also multiple interchanges with different separators each. 
+
+The reader will skip over any blank spaces, carriage return or line feeds found before the interchange header, between the segments and after the interchange trailer. When one of these is used as a segment separator it will be excluded from the list.  
+
+The reader will try to find a valid interchange header and will skip over all data until a valid one is found. It reads segment by segment from the stream, until a segment terminator is found, therefore there is only one segment worth of data loaded in the memory at any time. In case a segment terminator can't be found in the first 10000 characters, the search for segment will stop and the accumulated memory will be released. The interchange will be marked as corrupt and the reader will continue searching for the next interchange.  
+
+### How to read   
+
+EDI document need to be converted to streams. This is usually trivial as they are distributed as files or streams anyway.  
+There are two readers available - X12Reader for reading X12 or Hipaa documents and EdifactReader for reading Edifact documents.  
+The constructor always takes at least two parameters - the EDI document stream and the assembly or its name, containing the EDI spec classes.
+
+* Read to end with assembly name. 
+```cs
+using (var ediReader = EdifactReader.Create(EdiStream, "EdiRuleClassesAssemblyName"))
+{
+   List<object> ediItems = ediReader.ReadToEnd().ToList();
+}
+```
+* Read to end with delegate.  
+```cs
+using (var ediReader = EdifactReader.Create(EdiStream, 
+                                            mc => Assembly.Load("EdiRuleClassesAssemblyName", 
+                                            mc => "EdiFabric.Rulest", 
+                                            Encoding.ASCII)))
+{
+   List<object> ediItems = ediReader.ReadToEnd().ToList();
+}
+``` 
