@@ -18,7 +18,8 @@ The constructor always takes at least two parameters - the EDI document stream a
 
 * Read to end with assembly name. 
 ```cs
-using (var ediReader = EdifactReader.Create(EdiStream, "EdiRuleClassesAssemblyName"))
+using (var ediReader = EdifactReader.Create(EdiStream, 
+   "EdiRuleClassesAssemblyName"))
 {
    List<object> ediItems = ediReader.ReadToEnd().ToList();
 }
@@ -26,9 +27,9 @@ using (var ediReader = EdifactReader.Create(EdiStream, "EdiRuleClassesAssemblyNa
 * Read to end with delegate.  
 ```cs
 using (var ediReader = EdifactReader.Create(EdiStream, 
-                                            mc => Assembly.Load("EdiRuleClassesAssemblyName", 
-                                            mc => "EdiFabric.Rulest", 
-                                            Encoding.ASCII)))
+   mc => Assembly.Load("EdiRuleClassesAssemblyName", 
+   mc => "EdiFabric.Rulest", 
+   Encoding.ASCII)))
 {
    List<object> ediItems = ediReader.ReadToEnd().ToList();
 }
