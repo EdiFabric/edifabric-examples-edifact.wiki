@@ -16,21 +16,15 @@ EDI document need to be converted to streams. This is usually trivial as they ar
 There are two readers available - X12Reader for reading X12 or Hipaa documents and EdifactReader for reading Edifact documents.  
 The constructor always takes at least two parameters - the EDI document stream and the assembly or its name, containing the EDI spec classes.
 
-* Read to end with assembly name. 
+* Create reader with assembly name. 
 ```cs
-using (var ediReader = EdifactReader.Create(EdiStream, 
-   "EdiRuleClassesAssemblyName"))
-{
-   List<object> ediItems = ediReader.ReadToEnd().ToList();
-}
+var ediReader = EdifactReader.Create(EdiStream, 
+   "EdiRuleClassesAssemblyName");
 ```
-* Read to end with delegate.  
+* Create reader with delegate.  
 ```cs
-using (var ediReader = EdifactReader.Create(EdiStream, 
+var ediReader = EdifactReader.Create(EdiStream, 
    mc => Assembly.Load("EdiRuleClassesAssemblyName", 
    mc => "EdiFabric.Rulest", 
-   Encoding.ASCII)))
-{
-   List<object> ediItems = ediReader.ReadToEnd().ToList();
-}
+   Encoding.ASCII));
 ``` 
