@@ -10,7 +10,7 @@ The reader will skip over any blank spaces, carriage return or line feeds found 
 
 The reader will try to find a valid interchange header and will skip over all data until a valid one is found. It reads segment by segment from the stream, until a segment terminator is found, therefore there is only one segment worth of data loaded in the memory at any time. In case a segment terminator can't be found in the first 10000 characters, the search for segment will stop and the accumulated memory will be released. The interchange will be marked as corrupt and the reader will continue searching for the next interchange.  
 
-### How to read   
+### The readers  
 
 EDI document need to be converted to streams. This is usually trivial as they are distributed as files or streams anyway.  
 There are two readers available - X12Reader for reading X12 or Hipaa documents and EdifactReader for reading Edifact documents.  
@@ -33,4 +33,24 @@ The assembly name can be found in Visual Studio by right-clicking on the project
 
 The rule of the thumb is - use assemble name if all of the EDI Specs are stored in a single project and use a delegate if the EDI Specs are stored in multiple assemblies. The delegate can implement a factory to return the correct assembly base on the format, version or tag of the EDI document.
 
-All readers implement IDisposable and have to be disposed of.
+All readers implement _IDisposable_ and have to be disposed of.  
+
+### Reading
+
+There are two reading modes - read to end and read item by item. Read to end reads the stream to the end and loads all items into the memory. Reading item by item only loads the currently read item into the memory.  
+* Read to end  
+```cs
+List<object> ediItems = ediReader.ReadToEnd().ToList();
+```
+Internally it uses iterator blocks to yield the results and therefore the result set needs to be iterated before any items are available.  
+* Read item by item  
+```cs
+while (ediReader.Read())
+{
+   object currentItem = ediReader.Item;
+}
+```
+_Item_ can be:  
+1. Control segment (interchange or goup headers and trailers)  
+2. ParsingException (a control segment trailer or a failed message)  
+3. Valid message
