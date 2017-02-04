@@ -43,6 +43,7 @@ There are two reading modes - read to end and read item by item. Read to end rea
 * Read to end  
 ```cs
 List<object> ediItems = ediReader.ReadToEnd().ToList();
+var messages = ediItems.OfType<M_INVOIC>();
 ```
 Internally it uses iterator blocks to yield the results and therefore the result set needs to be iterated before any items are available.  
 * Read item by item  
@@ -50,6 +51,7 @@ Internally it uses iterator blocks to yield the results and therefore the result
 while (ediReader.Read())
 {
    object currentItem = ediReader.Item;
+   if (currentItem is M_INVOIC) {}
 }
 ```
 _Item_ can be:  
