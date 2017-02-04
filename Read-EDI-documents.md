@@ -55,4 +55,14 @@ while (ediReader.Read())
 _Item_ can be:  
 1. Control segment (interchange or goup headers and trailers)  
 2. ParsingException (a control segment trailer or a failed message)  
-3. Valid message
+3. Valid message  
+
+### Handling exceptions  
+
+The reader will not break when a fault occurs. The exception will be wrapped up as a _ParsingException_ and reading will continue. This ensures that all available information in a file can be extracted even some of the data is corrupt and all interchanges\groups can be gracefully acknowledged.  
+
+_ParsingException_ contains the line at which the exception occurred, the reason code and optionally the _ErrorContext_ which drills down to the exact position and element that had failed. The exception _Message_ is usually a custom message whereas the _InnerException_ is always the original.  
+
+### Sample code  
+
+Please visit the [SDK](https://github.com/DonZoeggerle/ediFabric.Sdk.EdiToObject) for working samples.
