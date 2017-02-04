@@ -4,7 +4,7 @@ EdiFabric uses its own format to represent the EDI specs and it is an extension 
 
 ### Excerpt from a sample EDI spec 
 
-[[https://github.com/DonZoeggerle/ediFabric/blob/master/edispec.png|alt=octocat]]  
+[[https://github.com/DonZoeggerle/ediFabric/blob/master/Wiki/edispec.png|alt=octocat]]  
 
 ediFabric provides a collection of ready to use and standard compliant specs covering the most widely used transaction sets and versions for X12, Edifact and Hipaa. These packages are offered at a cost.  
 
