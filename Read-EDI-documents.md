@@ -28,4 +28,5 @@ var ediReader = EdifactReader.Create(EdiStream,
    mc => "EdiFabric.Rulest", 
    Encoding.ASCII));
 ``` 
-The assembly name can be found in Visual Studio by right-clicking on the project with all EDI Spec C# files:
+The assembly name can be found in Visual Studio by right-clicking on the project with all EDI Spec C# files.  
+[[https://github.com/DonZoeggerle/ediFabric/blob/master/Wiki/assemblyname.png|alt=octocat]]
