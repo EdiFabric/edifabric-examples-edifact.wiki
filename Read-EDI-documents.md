@@ -29,4 +29,6 @@ var ediReader = EdifactReader.Create(EdiStream,
    Encoding.ASCII));
 ``` 
 The assembly name can be found in Visual Studio by right-clicking on the project that contains all of the EDI Spec C# files:  
-[[https://github.com/DonZoeggerle/ediFabric/blob/master/Wiki/assemblyname.png|alt=octocat]]
+[[https://github.com/DonZoeggerle/ediFabric/blob/master/Wiki/assemblyname.png|alt=octocat]]  
+
+The rule of the thumb is - use assemble name if all of the EDI Specs are stored in a single project and use a delegate if the EDI Specs are stored in multiple assemblies. The delegate can implement a factory to return the correct assembly base on the format, version or tag of the EDI document.
