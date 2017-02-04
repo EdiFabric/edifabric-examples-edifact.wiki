@@ -12,7 +12,7 @@ The reader will try to find a valid interchange header and will skip over all da
 
 ### The readers  
 
-EDI document need to be converted to streams. This is usually trivial as they are distributed as files or streams anyway.  
+To read an EDI document it first needs to be converted into stream. This is usually trivial as they are distributed as files or streams anyway.  
 There are two readers available - X12Reader for reading X12 or Hipaa documents and EdifactReader for reading Edifact documents.  
 The constructor always takes at least two parameters - the EDI document stream and the assembly or its name, containing the EDI spec classes.
 
