@@ -61,7 +61,7 @@ _Item_ can be:
 
 ### Handling exceptions  
 
-The reader will not break when a fault occurs. The exception will be wrapped up as a _ParsingException_ and reading will continue. This ensures that all available information in a file can be extracted even some of the data is corrupt and all interchanges\groups can be gracefully acknowledged.  
+The reader will not break when a fault occurs. The exception will be wrapped up as a _ParsingException_ and reading will continue. This ensures that all available information in a file can be extracted even when some of the data is corrupt and all interchanges\groups can be gracefully acknowledged.  
 
 _ParsingException_ contains the line at which the exception occurred, the reason code and optionally the _ErrorContext_ which drills down to the exact position and element that had failed. The exception _Message_ is usually a custom message whereas the _InnerException_ is always the original.  
 
