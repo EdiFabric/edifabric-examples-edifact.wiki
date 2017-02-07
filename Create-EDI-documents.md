@@ -58,4 +58,15 @@ Create an interchange by using:
 Add each group to the interchange:  
 `ediInterchange.AddItem(ediGroup);`  
 
-The order in which groups are added is irrelevant.   
+The order in which groups are added is irrelevant.  
+
+### Create the EDI document  
+
+Create the document by calling _GenerateEdi_:  
+`IEnumerable<string> ediSegments = ediInterchange.GenerateEdi();`  
+
+The returned collection of segments can then be post-fixed (or not) to produce the final EDI:  
+* With post-fix  
+`string edi = ediSegments.Aggregate("", (current, segment) => current + segment);`  
+* Without a postfix  
+`string edi = ediSegments.Aggregate("", (current, segment) => current + segment + YourPostFix);`
