@@ -29,4 +29,33 @@ The final segments are provided as a list because this way you can select to pos
 
 **Note:** The test message flag (ISA15 for X12 and 0035 for Edifact) allows you to mark a message as a test message. This is useful if you need to test a production channel at any time, running test messages along side production messages.     
 
+### Functional groups  
 
+A group has a header, a trailer and a list of messages.
+Create a group by using:  
+* Edifact  
+`var ediGroup = new EdifactGroup<M_INVOIC>(null);`  
+Pass in a _null_ if no group header\trailer are required.  
+* X12  
+`var ediGroup = new X12Group<M_810>(YourGroupHeader);` 
+
+You can only contain messages of the same type in a group. 
+
+Add each message to the group:  
+`ediGroup.AddItem(YourMessage/InstanceOfTheSpec);`  
+
+The order in which messages are added is irrelevant.   
+ 
+### Interchanges  
+
+An interchange has a header, a trailer and a list of groups.  
+Create an interchange by using:  
+* Edifact  
+`var ediInterchange = new EdifactInterchange(YourInterchangeHeader);`    
+* X12  
+`var ediInterchange = new X12Interchange(YourInterchangeHeader);`  
+
+Add each group to the interchange:  
+`ediInterchange.AddItem(ediGroup);`  
+
+The order in which groups are added is irrelevant.   
