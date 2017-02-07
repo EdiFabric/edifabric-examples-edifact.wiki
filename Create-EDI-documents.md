@@ -65,6 +65,28 @@ The order in which groups are added is irrelevant.
 Create the document by calling _GenerateEdi_:  
 `IEnumerable<string> ediSegments = ediInterchange.GenerateEdi();`  
 
+The default separators will be used if not explicitly supplied. If you need to create EDI document with custom separators use:  
+* Edifact  
+```
+var defaultSep = Separators.DefaultEdifact();
+var newSep = new Separators('>', ':',
+defaultSep.DataElement,
+defaultSep.RepetitionDataElement,
+defaultSep.Escape);
+
+IEnumerable<string> ediSegments = ediInterchange.GenerateEdi(newSep);
+```
+* X12  
+```
+var defaultSep = Separators.DefaultX12();
+var newSep = new Separators('>', ':',
+defaultSep.DataElement,
+defaultSep.RepetitionDataElement, null);
+IEnumerable<string> ediSegments = ediInterchange.GenerateEdi(newSep);
+```
+
+**Note:** In ISA header the values for D_701_16 (component) and D_726_11 (repetition) will be populated from the separator set (either supplied or default). Any values manually set in the ISA header for these two fields will be discarded.  
+ 
 The returned collection of segments can then be post-fixed (or not) to produce the final EDI:  
 * With post-fix  
 `string edi = ediSegments.Aggregate("", (current, segment) => current + segment);`  
