@@ -91,4 +91,8 @@ The returned collection of segments can then be post-fixed (or not) to produce t
 * With post-fix  
 `string edi = ediSegments.Aggregate("", (current, segment) => current + segment);`  
 * Without a postfix  
-`string edi = ediSegments.Aggregate("", (current, segment) => current + segment + YourPostFix);`
+`string edi = ediSegments.Aggregate("", (current, segment) => current + segment + YourPostFix);`  
+
+### Sample code
+
+Please visit the [SDK](https://github.com/DonZoeggerle/ediFabric.Sdk.ObjectToEdi) for working samples.
