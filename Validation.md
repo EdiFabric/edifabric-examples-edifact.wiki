@@ -43,7 +43,7 @@ var result = EdiValidator.Create("EdiRuleXsdAssemblyName").Validate(ediMessage);
 ```cs
 if (result.HasErrors)
 {
-     List<string> errors = validationResult.Flatten().ToList();
+     List<string> errors = result.Flatten().ToList();
      // Inspect errors
      foreach (var error in errors)
      {
@@ -51,7 +51,7 @@ if (result.HasErrors)
      }
 
      // Inspect error details and position
-     var errorDetails = validationResult.ErrorContext;
+     var errorDetails = result.ErrorContext;
 }    
 ```  
 ### The ErroContext  
