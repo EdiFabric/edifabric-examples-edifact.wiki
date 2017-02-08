@@ -94,6 +94,7 @@ var defaultSep = Separators.DefaultX12();
 var newSep = new Separators('>', ':',
 defaultSep.DataElement,
 defaultSep.RepetitionDataElement, null);
+
 IEnumerable<string> ediSegments = ediInterchange.GenerateEdi(newSep);
 ```
 
@@ -106,7 +107,8 @@ string edi = ediSegments.Aggregate("", (current, segment) => current + segment);
 ```  
 * Without a postfix  
 ```cs
-string edi = ediSegments.Aggregate("", (current, segment) => current + segment + YourPostFix);
+string edi = ediSegments.Aggregate("", (current, segment) => current + segment + 
+YourPostFix);
 ```  
 
 ### Sample code
