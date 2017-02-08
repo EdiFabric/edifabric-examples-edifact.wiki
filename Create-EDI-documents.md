@@ -34,10 +34,14 @@ The final segments are provided as a list because this way you can select to pos
 A group has a header, a trailer and a list of messages.
 Create a group by using:  
 * Edifact  
-`var ediGroup = new EdifactGroup<M_INVOIC>(null);`  
+```cs
+var ediGroup = new EdifactGroup<M_INVOIC>(null);
+```  
 Pass in a _null_ if no group header\trailer are required.  
 * X12  
-`var ediGroup = new X12Group<M_810>(YourGroupHeader);` 
+```cs
+var ediGroup = new X12Group<M_810>(YourGroupHeader);
+```  
 
 You can only contain messages of the same type in a group. 
 
@@ -51,23 +55,31 @@ The order in which messages are added is irrelevant.
 An interchange has a header, a trailer and a list of groups.  
 Create an interchange by using:  
 * Edifact  
-`var ediInterchange = new EdifactInterchange(YourInterchangeHeader);`    
+```cs
+var ediInterchange = new EdifactInterchange(YourInterchangeHeader);
+```    
 * X12  
-`var ediInterchange = new X12Interchange(YourInterchangeHeader);`  
+```cs
+var ediInterchange = new X12Interchange(YourInterchangeHeader);
+```  
 
 Add each group to the interchange:  
-`ediInterchange.AddItem(ediGroup);`  
+```cs
+ediInterchange.AddItem(ediGroup);
+```  
 
 The order in which groups are added is irrelevant.  
 
 ### Create the EDI document  
 
 Create the document by calling _GenerateEdi_:  
-`IEnumerable<string> ediSegments = ediInterchange.GenerateEdi();`  
+```cs
+IEnumerable<string> ediSegments = ediInterchange.GenerateEdi();
+```  
 
 The default separators will be used if not explicitly supplied. If you need to create EDI document with custom separators use:  
 * Edifact  
-```
+```cs
 var defaultSep = Separators.DefaultEdifact();
 var newSep = new Separators('>', ':',
 defaultSep.DataElement,
@@ -77,7 +89,7 @@ defaultSep.Escape);
 IEnumerable<string> ediSegments = ediInterchange.GenerateEdi(newSep);
 ```
 * X12  
-```
+```cs
 var defaultSep = Separators.DefaultX12();
 var newSep = new Separators('>', ':',
 defaultSep.DataElement,
@@ -89,9 +101,13 @@ IEnumerable<string> ediSegments = ediInterchange.GenerateEdi(newSep);
  
 The returned collection of segments can then be post-fixed (or not) to produce the final EDI:  
 * With post-fix  
-`string edi = ediSegments.Aggregate("", (current, segment) => current + segment);`  
+```cs
+string edi = ediSegments.Aggregate("", (current, segment) => current + segment);
+```  
 * Without a postfix  
-`string edi = ediSegments.Aggregate("", (current, segment) => current + segment + YourPostFix);`  
+```cs
+string edi = ediSegments.Aggregate("", (current, segment) => current + segment + YourPostFix);
+```  
 
 ### Sample code
 
