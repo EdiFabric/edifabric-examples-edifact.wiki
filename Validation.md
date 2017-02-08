@@ -26,7 +26,7 @@ Stream XsdDelegate(MessageContext mc)
 } 
 ```  
 Internally the validator uses XmlSerializer to serialize the instance to XML. All serializers are cached for reuse and the key to identify them is the full type name of the instance (_Type.FullName_).  
-The validator also loads each XSD the first time only and then caches it for reuse as well. The key to identify the XSD's is the _XsdName_ as in the _MessageContext_ class.  
+The validator also loads each XSD the first time only and then caches it for reuse. The key to identify the XSD's is the _XsdName_ as in the _MessageContext_ class.  
 Both of the internal caches (XmlSerializers and XSD) will be recycled after the threshold is reached. The limits for both are configurable and can be set when creating the validator. The default value for both is 20.
 * Create validator with cache thresholds.
 ```cs
