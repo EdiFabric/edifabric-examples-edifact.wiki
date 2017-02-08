@@ -9,7 +9,7 @@ A message is validated in isolation and not as part of a group or interchange. T
 
 ### The validator 
 
-There is a single validator _EdiValidator_ for validating EDI messages. You can create one by either specifying the assembly name of the project where you stored the XSD files or by passing a delegate to resolve the correct XSD and return it as a stream. Use the assembly name if all of your XSD files are stored in the same project and a delegate if they are spread across multiple project or event stored externally (as in a database or files on the disc).  
+There is a single validator _EdiValidator_ for validating EDI messages. You can create one by either specifying the assembly name of the project where you stored the XSD files or by passing a delegate to resolve the correct XSD and return it as a stream. Use the assembly name if all of your XSD files are stored in the same project and a delegate if they are spread across multiple projects, or event stored externally (as in a database or files on the disc).  
 
 * Create validator with assembly name.
 ```cs
