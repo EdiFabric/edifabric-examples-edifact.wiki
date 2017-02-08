@@ -37,11 +37,11 @@ var ediValidator = EdiValidator.Create("EdiRuleXsdAssemblyName", 10, 30);
 * Validate a message  
 ```cs
 var ediMessage = YourMessage;
-var validationResult = EdiValidator.Create("EdiRuleXsdAssemblyName").Validate(ediMessage);  
+var result = EdiValidator.Create("EdiRuleXsdAssemblyName").Validate(ediMessage);  
 ```  
 * Inspect the validation result  
 ```cs
-if (validationResult.HasErrors)
+if (result.HasErrors)
 {
      List<string> errors = validationResult.Flatten().ToList();
      // Inspect errors
