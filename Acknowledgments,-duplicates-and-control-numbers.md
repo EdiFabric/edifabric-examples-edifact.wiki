@@ -35,5 +35,8 @@ is:
 
 In order to be able to detect duplicate interchanges, the unique identifiers need to be preserved externally (to a database for example). An external delegate can be configured in AckMan, which takes the unique identifier as a string and returns an indicator if a duplicate was found.
 `Func<string, bool> InterchangeDuplicates `  
-Interchange unique numbers should be considered valid only for a certain amount of time that was agreed with the trading partner. After that time the same control numbers can be assigned again and will not be detected as duplicates.
+Interchange unique numbers should be considered valid only for a certain amount of time that was agreed with the trading partner. After that time the same control numbers can be assigned again and will not be detected as duplicates.  
+
+Duplicate groups within an interchange are identified by the group control number GS06.  
+Duplicate messages within a group are identified by the transaction control number ST02.
 
