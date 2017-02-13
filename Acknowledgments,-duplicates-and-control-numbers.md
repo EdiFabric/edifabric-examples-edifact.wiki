@@ -94,12 +94,15 @@ var settings = new AckSettings
 
 		if (a.AckType == AckType.Ack999) {
 			var ediSegments = a.AckInterchange.GenerateEdi();
-			var ack = ediSegments.Aggregate("", (current, item) => current + item + Environment.NewLine);
+			var ack = ediSegments.Aggregate("", (current, item) => 
+                                           current + item + Environment.NewLine);
 		}
 	},
 	MessageHandler = (s, a) =>
 	{
-		if (!a.ErrorContext.HasErrors && !a.IsInDuplicateGroup && !a.IsInDuplicateInterchange) {
+		if (!a.ErrorContext.HasErrors && 
+                    !a.IsInDuplicateGroup && 
+                    !a.IsInDuplicateInterchange) {
 			// do something with the message a.Message
 		}
 	},
@@ -122,7 +125,8 @@ var ackMan = new AckMan(EdiValidator.Create("YourXsdRulesAssemblyName"), setting
 ```  
 Once you had created the AckSettings and AckMan, they can be attached to ediFabric Framework to start generating acknowledgments. The reader reads the EDI stream item by item and each item needs to be published to AckMan in the exact sequence it was read from the stream. Acknowledgments will be raised in the handlers and can be offloaded for asynchronous processing.
 ```cs
-using (var ediReader = X12Reader.Create(YourEdiStream, "YourClassesRulesAssemblyName"))
+using (var ediReader = X12Reader.Create(YourEdiStream, 
+       "YourClassesRulesAssemblyName"))
 {
      while (ediReader.Read()) {
            ackMan.Publish(ediReader.Item);
