@@ -40,5 +40,17 @@ Func<string, bool> InterchangeDuplicates
 Interchange unique numbers should be considered valid only for a certain amount of time that was agreed with the trading partner. After that time the same control numbers can be assigned again and will not be detected as duplicates.  
 
 Duplicate groups within an interchange are identified by the group control number GS06.  
-Duplicate messages within a group are identified by the transaction control number ST02.
+Duplicate messages within a group are identified by the transaction control number ST02.  
 
+### Control numbers  
+
+Each new acknowledgment is essentially a new EDI document. This means that it needs to be decorated with new control numbers. AckMan allows three modes for control number generation - automatic, custom or a combination of the two. Auto generation will assign subsequent control numbers for each interchange, group and message, starting from 1.  
+Custom generation allows you to pass in either external delegates or the starting number. For example if you want to generate new control numbers automatically, but starting from let's say 99 instead of 1. Upon acknowledgment generation, the context will contain the latest used control number so that the consuming application can update its set of control numbers.  
+```cs
+ControlIncrementers(int startingIsa, int startingGs, int startingSt)
+```
+```cs
+ControlIncrementers(Func<int> isaIncrementer, Func<int> gsIncrementer, Func<int> stIncrementer)
+```  
+In case any of the arguments is omitted AckMan will use the default generator starting from 1.  
+For better control of your control numbers it is advised that an external database is maintained, that holds a set of the three control numbers per interchange unique number and these are used when acknowledgments are generated.
