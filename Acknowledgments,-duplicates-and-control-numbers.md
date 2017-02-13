@@ -8,8 +8,8 @@ ediFabric provides a commercial plugin (AckMan) that can be used in conjunction 
 
 AckMan currently supports X12 acknowledgments only:
 * TA1   
-The X12 TA1 technical acknowledgment reports the status of the processing of an interchange header and trailer. AckMan raises TA1 automatically and only if they had been requested by the sender (ISA14 was set to a positive number). Every interchange header will be analysed and if a problem is found a TA1 will be raised immediately. The contents of the interchange will still be processed, however each message context will contain the faulty interchange header. This allows the reading application to inspect the context and decide whether to carry on with the message or suppress it.  
-Upon reaching the interchange trailer (or improper end of file or a new interchange header) it will be analysed and TA1 will be raised if necessary. Trailer faults does not trigger interchange rejection and are only informational. Duplicate detection can be incorporated by providing an external delegate. 
+The X12 TA1 technical acknowledgment reports the status of the processing of an interchange header and trailer. AckMan raises TA1 automatically and only if they had been requested by the sender (ISA14 was set to a positive number). Every interchange header will be analysed and if a problem is found a TA1 will be raised immediately. The contents of an interchange will always be processed regardless of its status.  
+Upon reaching the interchange trailer (or improper end of file or a new interchange header) it will be analysed and TA1 will be raised if not previously raised. Trailer faults does not trigger interchange rejection and are only informational. Duplicate detection can be incorporated by providing an external delegate. 
 
 For full details please read [TA1 Codes](http://edifabric.com/files/ta1.pdf)  
 
@@ -54,4 +54,32 @@ ControlIncrementers(Func<int> isaIncrementer, Func<int> gsIncrementer,
    Func<int> stIncrementer)
 ```  
 In case any of the arguments is omitted AckMan will use the default auto generator starting from 1.  
-For better control over the control numbers it is advised that an external database is maintained, that holds the set of the three control numbers per interchange unique number and is used when acknowledgments are generated.
+For better control over the control numbers it is advised that an external database is maintained, that holds the set of the three control numbers per interchange unique number and is used when acknowledgments are generated.  
+
+### AckSettings  
+
+AckSettings allows you to configure how the acknowledgments are generated. It provides the following options:  
+* _ControlIncrementers_  
+This parameter sets the control number generation mode as described above. It lets you set the initial values for each of the control numbers (interchange, group or transaction set) or pass in delegates to read these externally. By default it assigns consecutive numbers starting from 1.  
+* _AllowPartial_  
+Indicates if a group can be marked (Ak901 or IK901) as partial accepted if not all of the messages were accepted.
+When this is turned off, groups can only be either accepted or rejected. When this is turned on, a group containing both accepted and rejected messages is marked as partial accepted. Regardless of the flag, if a group contains only rejected messages then it is always marked as rejected.  
+* _Ak901ShouldBeP_  
+Indicates the partial accepted code to be either E or P. The default is E.  
+* GenerateAk2ForAccepted  
+Indicates if AK2 segment groups should be generated only if the message is rejected or always.  
+* _AckHandler_  
+The acknowledgment handler. It is raised after reaching the end of each group as the EDI document is read along. This is where the acknowledgments will be raised and it's the same handler for all acknowledgment types. To determine the type you need to inspect the AckType of the event arguments.  
+* _AckVersion_  
+The version of the acknowledgment. This can be X12_997 (004010 compliant), Hipaa_997 (005010 compliant) or Hipaa_999 (005010 compliant). The default is X12_997.  
+* _MessageHandler_  
+he message handler. It is raised after reaching the end of each message as the EDI document is read along. The event arguments contain additional context regarding the interchange and group headers such as their data, whether they are valid or duplicated.  
+* _TransactionSetDuplicates_  
+Indicates whether to detect duplicate messages within the same group.  
+* _GroupDuplicates_  
+Indicates whether to detect duplicate groups within the same interchange.  
+* _InterchangeDuplicates_  
+A delegate to detect duplicate interchanges.  
+
+
+
