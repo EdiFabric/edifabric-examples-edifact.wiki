@@ -13,7 +13,7 @@ Upon reaching the interchange trailer (or improper end of file or a new intercha
 
 For full details please read [TA1 Codes](http://edifabric.com/files/ta1.pdf)  
 
-* 997
+* 997  
 The X12 997 functional acknowledgment reports the status of the processing of a functional group. AckMan raises 997 only if configured to do so. It analyses each group header, message and group trailer (or the lack of it) to determine the state of all messages as part of the group and the group as part of the interchange. AckMan raises 997 as an event upon reaching a group trailer (or improper end of file or a new group or a new interchange header). Duplicate detection can be turned on to identify if a group is a duplicate within an interchange or if a message is a duplicate within a group.  
 
 For full details please read  [997 Codes](http://edifabric.com/files/997.pdf)    
