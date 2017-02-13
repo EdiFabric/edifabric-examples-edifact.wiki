@@ -138,4 +138,10 @@ The last step is to complete AckMan once the stream had been read. This step is 
 ackMan.Complete();
 ```
 When using AckMan all processing happens within the handlers - all acknowledgments arrive in the AckHandler and all messages arrive in the MessageHandler together with their validation context and interchange\group headers. The reader is only used to read the stream and publish the items to AckMan.  
-The benefit of utilizing AckMan is not just its ability to generate acknowledgments, but to also provide the messages from the EDI document in the context of their respective groups and interchanges, and to indicate their conformance according to their specs.
+The benefit of utilizing AckMan is not just its ability to generate acknowledgments, but to also provide the messages from the EDI document in the context of their respective groups and interchanges, and to indicate their conformance according to their specs.  
+
+### AckHandler  
+The acknowledgment handler provides the generated ack as a typed object in case any additional enhancement is needed. AckMan does not support **CTX** segments and these need to be manually crafted if required. Once you are ready to produce the final ack string, call _GenerateEdi_ of the _AckInterchange_ the same way as you would do when creating EDI documents:  
+```cs
+var ediSegments = a.AckInterchange.GenerateEdi();
+```
