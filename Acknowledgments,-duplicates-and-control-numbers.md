@@ -144,4 +144,8 @@ The benefit of utilizing AckMan is not just its ability to generate acknowledgme
 The acknowledgment handler provides the generated ack as a typed object in case any additional enhancement is needed. AckMan does not support **CTX** segments and these need to be manually crafted if required. Once you are ready to produce the final ack string, call _GenerateEdi_ of the _AckInterchange_ the same way as you would do when creating EDI documents:  
 ```cs
 var ediSegments = a.AckInterchange.GenerateEdi();
-```
+```  
+
+### Sample code
+
+Sample code will be provided as part of the plugin package.
