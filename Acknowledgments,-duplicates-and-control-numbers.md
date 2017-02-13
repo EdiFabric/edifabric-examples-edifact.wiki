@@ -116,5 +116,17 @@ var settings = new AckSettings
 
 ### AckMan  
 
-
+In order to generate acknowledgments you need to create an instance of AckMan. It takes two parameters - the AckSettings and the validator to be used for message validation. AckMan uses ediFabric's validation functionality to analyse messages.  
+```cs
+var ackMan = new AckMan(EdiValidator.Create("YourXsdRulesAssemblyName"), settings);
+```  
+Once you had created the AckSettings and AckMan, they can be attached to ediFabric Framework to start generating acknowledgments. The reader reads the EDI stream item by item and each item needs to be published to AckMan in the exact sequence it was read from the stream. Acknowledgments will be raised in the handlers and can be offloaded for asynchronous processing.
+```cs
+using (var ediReader = X12Reader.Create(YourEdiStream, "YourClassesRulesAssemblyName"))
+{
+     while (ediReader.Read()) {
+           ackMan.Publish(ediReader.Item);
+     }
+}
+```
 
