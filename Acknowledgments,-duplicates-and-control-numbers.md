@@ -50,7 +50,8 @@ Custom generation allows you to pass in either external delegates or the startin
 ControlIncrementers(int startingIsa, int startingGs, int startingSt)
 ```
 ```cs
-ControlIncrementers(Func<int> isaIncrementer, Func<int> gsIncrementer, Func<int> stIncrementer)
+ControlIncrementers(Func<int> isaIncrementer, Func<int> gsIncrementer, 
+   Func<int> stIncrementer)
 ```  
 In case any of the arguments is omitted AckMan will use the default generator starting from 1.  
 For better control of your control numbers it is advised that an external database is maintained, that holds a set of the three control numbers per interchange unique number and these are used when acknowledgments are generated.
