@@ -79,7 +79,42 @@ Indicates whether to detect duplicate messages within the same group.
 * _GroupDuplicates_  
 Indicates whether to detect duplicate groups within the same interchange.  
 * _InterchangeDuplicates_  
-A delegate to detect duplicate interchanges.  
+A delegate to detect duplicate interchanges.
+
+To create AckSettings use:  
+
+```cs
+var settings = new AckSettings
+{
+	AckHandler = (s, a) =>
+	{
+		if (a.AckType == AckType.AckTa1) {
+			// a.AckInterchange is TA1 
+		}
+
+		if (a.AckType == AckType.Ack999) {
+			var ediSegments = a.AckInterchange.GenerateEdi();
+			var ack = ediSegments.Aggregate("", (current, item) => current + item + Environment.NewLine);
+		}
+	},
+	MessageHandler = (s, a) =>
+	{
+		if (!a.ErrorContext.HasErrors && !a.IsInDuplicateGroup && !a.IsInDuplicateInterchange) {
+			// do something with the message a.Message
+		}
+	},
+	AckVersion = AckVersions.Hipaa_999,
+	Ak901ShouldBeP = true,
+	AllowPartial = false,
+	GenerateAk2ForAccepted = false,
+	GroupDuplicates = true,
+	Incrementers = new ControlIncrementers(1, 2, 3),
+	InterchangeDuplicates = null,
+	TransactionSetDuplicates = true
+};
+```  
+
+### AckMan  
 
 
 
