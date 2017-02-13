@@ -133,4 +133,7 @@ using (var ediReader = X12Reader.Create(YourEdiStream,
      }
 }
 ```
-
+The last step is to complete AckMan once the stream had been read. This step is required to acknowledge EDI documents which are missing closing trailers.  
+```cs
+ackMan.Complete();
+```
