@@ -53,5 +53,5 @@ ControlIncrementers(int startingIsa, int startingGs, int startingSt)
 ControlIncrementers(Func<int> isaIncrementer, Func<int> gsIncrementer, 
    Func<int> stIncrementer)
 ```  
-In case any of the arguments is omitted AckMan will use the default generator starting from 1.  
-For better control of your control numbers it is advised that an external database is maintained, that holds a set of the three control numbers per interchange unique number and are used when acknowledgments are generated.
+In case any of the arguments is omitted AckMan will use the default auto generator starting from 1.  
+For better control over the control numbers it is advised that an external database is maintained, that holds the set of the three control numbers per interchange unique number and are used when acknowledgments are generated.
