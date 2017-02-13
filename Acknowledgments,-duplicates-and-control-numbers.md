@@ -21,4 +21,19 @@ For full details please read  [997 Codes](http://edifabric.com/files/997.pdf)
 * 999  
 The X12 implementation acknowledgment reports the status of the processing of a functional group for HIPAA transactions. It follows almost the same rules as that of 997, however the structure and codes of the acknowledgment contents are different and follow the 999 rules. AckMan allows you to raise either 997 or 999 acknowledgments, but not both in the same time.  
 
-For full details please read  [999 Codes](http://edifabric.com/files/999.pdf) 
+For full details please read  [999 Codes](http://edifabric.com/files/999.pdf)  
+
+### Duplicates  
+
+Interchanges can be identified as duplicates by their unique identifier:  
+Sender code (ISA06) + Receiver code (ISA08) + Control number (ISA13)  
+
+For example the unique identifier of the following interchange header:  
+`ISA*00*          *00*          *ZZ*FROM           *ZZ*TO             *071214*1406*U*00204*810000263*0*T*>~`  
+is:  
+`FROM + TO + 810000263 = FROMTO810000263`  
+
+In order to be able to detect duplicate interchanges, the unique identifiers need to be preserved externally (to a database for example). An external delegate can be configured in AckMan, which takes the unique identifier as a string and returns an indicator if a duplicate was found.
+`Func<string, bool> InterchangeDuplicates `  
+Interchange unique numbers should be considered valid only for a certain amount of time that was agreed with the trading partner. After that time the same control numbers can be assigned again and will not be detected as duplicates.
+
