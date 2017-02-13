@@ -9,6 +9,13 @@ ediFabric provides a commercial plugin (AckMan) that can be used in conjunction 
 AckMan currently supports X12 acknowledgments only:
 * TA1   
 The X12 TA1 technical acknowledgment reports the status of the processing of an interchange header and trailer. AckMan raises TA1 automatically and only if they had been requested by the sender (ISA14 was set to a positive number). Every interchange header will be analysed and if a problem is found a TA1 will be raised immediately. The contents of the interchange will still be processed, however each message context will contain the faulty interchange header. This allows the reading application to inspect the context and decide whether to carry on with the message or suppress it.  
-Upon reaching the interchange trailer (or improper end of file or a new interchange header) it will be analysed and TA1 will be raised if necessary. Trailer faults does not trigger interchange rejection and are only informational.  
+Upon reaching the interchange trailer (or improper end of file or a new interchange header) it will be analysed and TA1 will be raised if necessary. Trailer faults does not trigger interchange rejection and are only informational. Duplicate detection can be incorporated by providing an external delegate. 
 
-For full details please read [TA1 Codes](http://edifabric.com/files/ta1.pdf)
+For full details please read [TA1 Codes](http://edifabric.com/files/ta1.pdf)  
+
+* 997
+The X12 997 functional acknowledgment reports the status of the processing of a functional group. AckMan raises 997 only if configured to do so. It analyses each group header, message and group trailer (or the lack of it) to determine the state of all messages as part of the group and the group as part of the interchange. AckMan raises 997 as an event upon reaching a group trailer (or improper end of file or a new group or a new interchange header). Duplicate detection can be turned on to identify if a group is a duplicate within an interchange or if a message is a duplicate within a group.  
+
+For full details please read  [997 Codes](http://edifabric.com/files/997.pdf)    
+
+* 999 
