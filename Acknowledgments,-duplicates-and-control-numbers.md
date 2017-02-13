@@ -19,6 +19,6 @@ The X12 997 functional acknowledgment reports the status of the processing of a 
 For full details please read  [997 Codes](http://edifabric.com/files/997.pdf)    
 
 * 999  
-The X12 implementation acknowledgment reports the status of the processing of a functional group for HIPAA transactions. It follows almost the same rules as that of 997, however the structure and codes of the acknowledgment contents are different and follow the 999 rules. AckMan allows you to raised either 997 or 999 acknowledgments, but not both at the same time.  
+The X12 implementation acknowledgment reports the status of the processing of a functional group for HIPAA transactions. It follows almost the same rules as that of 997, however the structure and codes of the acknowledgment contents are different and follow the 999 rules. AckMan allows you to raise either 997 or 999 acknowledgments, but not both at the same time.  
 
 For full details please read  [999 Codes](http://edifabric.com/files/999.pdf) 
