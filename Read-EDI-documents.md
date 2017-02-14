@@ -4,7 +4,7 @@ Reading EDI documents allows you to access the data they contain as typed object
 
 ediFabric reads byte by byte from the incoming stream and probes for interchange headers, ISA or UNA\UNB, depending on the standard. Having found a match, it will then probe it further according to its structure, until a valid segment terminator is found. ISA and UNA segments contain all of the separators used in the envelope. When no UNA is present, the default separators for Edifact will be loaded.  
 
-Once a valid interchange header is found and a valid set of separators is loaded the parsing of the document begins. ediFabric supports multiple interchanges in a file therefore it will always probe for interchange headers and will load new separators if one is found. This allows not only to read files with multiple interchanges but also multiple interchanges with different separators each. 
+Once a valid interchange header is found and a valid set of separators is loaded the parsing of the document begins. ediFabric supports multiple interchanges in a file therefore it will always probe for interchange header and will load new separators if one is found. This allows not only to read files with multiple interchanges but also multiple interchanges with different separators each. 
 
 The reader will skip over any blank spaces, carriage return or line feeds found before the interchange header, between the segments and after the interchange trailer. When one of these is used as a segment separator it will be excluded from the list.  
 
