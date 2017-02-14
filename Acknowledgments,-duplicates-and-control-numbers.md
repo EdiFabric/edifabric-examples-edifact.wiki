@@ -73,7 +73,7 @@ The acknowledgment handler. It is raised after reaching the end of each group as
 * _AckVersion_  
 The version of the acknowledgment. This can be X12_997 (004010 compliant), Hipaa_997 (005010 compliant) or Hipaa_999 (005010 compliant). The default is X12_997.  
 * _MessageHandler_  
-he message handler. It is raised after reaching the end of each message as the EDI document is read along. The event arguments contain additional context regarding the interchange and group headers such as their data, whether they are valid or duplicated.  
+The message handler. It is raised after reaching the end of each message as the EDI document is read along. The event arguments contain additional context regarding the interchange and group headers such as their data, whether they are valid or duplicated.  
 * _TransactionSetDuplicates_  
 Indicates whether to detect duplicate messages within the same group.  
 * _GroupDuplicates_  
