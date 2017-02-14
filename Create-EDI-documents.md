@@ -7,7 +7,7 @@ To create an EDI message you start by instantiating an object of the EDI Spec cl
 When the message(s) are ready it's time to wrap them in their respective groups. Combine messages of the same type in a single functional group. Groups are mandatory for X12 and not mandatory (and are rarely used) for the Edifact. Refer to your specification if groups are required when using Edifact.  
 
 The groups should then be wrapped in an interchange (or envelope). The interchange contains values such as the sender and receiver codes and qualifiers (which should have been agreed between the partners), time stamp and control number.
-Please note that the combination of sender code (ISA06) + receiver code (ISA08) + control number (ISA13) should be unique. Trading partners will detect duplicates based on this combination and your document might get rejected.  
+Please note that the combination of sender code (ISA06) + receiver code (ISA08) + control number (ISA13) should be unique. Trading partners will detect duplicates based on this combination and your document may be rejected.  
 
 Once the interchange object was constructed you can call _GenerateEdi_ to prepare a set of segment text lines. This takes a custom separator set as a parameter or applies the default per standard, which is:  
 * Edifact  
