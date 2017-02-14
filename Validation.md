@@ -54,7 +54,7 @@ if (result.HasErrors)
      var errorDetails = result.ErrorContext;
 }    
 ```  
-### The ErroContext  
+### The ErrorContext  
 
 The context gives you additional information such as the tag and control number of the message, the error code which tells you what was the reason for the error and the collection of segment errors. The context represent a hierarchical structure with the message at the top, then drills a level down for a collection of segment errors grouped by segment and then another level down for data element errors per segment, grouped by the data element.  
 You can either inspect the hierarchy in depth or call _Flatten_ on the validation result to present it as a list of errors.  
