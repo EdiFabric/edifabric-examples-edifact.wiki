@@ -45,7 +45,7 @@ Duplicate messages within a group are identified by the transaction control numb
 ### Control numbers  
 
 Each new acknowledgment is essentially a new EDI document. This means that it needs to be decorated with new control numbers. AckMan allows three modes for control number generation - automatic, custom or a combination of the two. Auto generation will assign subsequent control numbers for each interchange, group and message, starting from 1.  
-Custom generation allows you to pass in either external delegates or the starting number. For example if you want to generate new control numbers automatically, but starting from let's say 99 instead of 1. Upon acknowledgment generation, the context will contain the latest used control number so that the consuming application can update its set of control numbers.  
+Custom generation allows you to pass in either external delegates or the starting numbers. For example if you want to generate new control numbers automatically, but starting from let's say 99 instead of 1. Upon acknowledgment generation, the context will contain the latest used control number so that the consuming application can update its set of control numbers.  
 ```cs
 ControlIncrementers(int startingIsa, int startingGs, int startingSt)
 ```
