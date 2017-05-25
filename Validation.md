@@ -3,7 +3,7 @@
 It is essential that valid documents are exchanged between trading partners. Accuracy is one of the benefits that EDI provides over paper document processing and estimates suggest that providing accurate data results in 30% faster delivery time.  
 The EDI standards define the format of all messages that need to be exchanged as part of each business process. Each of these messages need to conform to the rules outlined in the EDI Spec for that transaction set and version.  
 
-ediFabric allows you to quickly establish if a message is valid or not, and provides you with the exact position and reason of any inaccuracies. To determine this it uses the XSD files from the EDI Spec package. Internally it serializes each object to XML and validates it against the XSD. It then runs an additional syntax analysis to determine if an issue is die to a multiple repetition or a missing mandatory node and the whereabouts of the offending bits.  
+ediFabric allows you to quickly establish if a message is valid or not, and provides you with the exact position and reason of any inaccuracies. To determine this it uses the XSD files from the EDI Spec package. Internally it serializes each object to XML and validates it against the XSD. It then runs an additional syntax analysis to determine if an issue is due to a multiple repetition or a missing mandatory node and the whereabouts of the offending bits.  
 
 A message is validated in isolation and not as part of a group or interchange. The validation does not detect duplication, semantic discrepancies or issues with control segments. It purely validates that the format of the message adheres to its EDI Spec.  
 
