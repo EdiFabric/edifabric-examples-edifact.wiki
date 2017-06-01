@@ -1,3 +1,5 @@
+## This wiki refers to version 7.3.0 only. For the latest please visit www.edifabric.com
+
 ### Overview  
 
 Reading EDI documents allows you to access the data they contain as typed objects, which are instances of their respective EDI Spec classes.   
