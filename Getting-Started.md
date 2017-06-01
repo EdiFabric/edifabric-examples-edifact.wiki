@@ -4,7 +4,7 @@
 
   `PM> Install-Package ediFabric.Framework`
 
-2. [**Purchase or handcraft**](http://edifabric.com/index.html#pricing) the classes needed for reading and creating.  
+2. Purchase or handcraft the classes needed for reading and creating.  
 
 3. **Add the classes to**:  
 
