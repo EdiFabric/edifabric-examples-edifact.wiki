@@ -70,7 +70,3 @@ A flattened error message would look like this:
 [DTM at pos 39] [373 at pos 2 with value 20070129] Data element is too long.  
 [TXI at pos 43] [955 at pos 4 with value noval] Invalid code value.  
 [TXI at pos 43] [956 at pos 5 with value Customer VAT Number] Data element is too long.  
-
-### Sample code
-
-Please visit the [SDK](https://github.com/DonZoeggerle/ediFabric.Sdk.ObjectToEdi) for working samples.  
