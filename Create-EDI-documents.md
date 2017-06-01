@@ -1,3 +1,5 @@
+## This wiki refers to version 7.3.0 only. For the latest please visit www.edifabric.com
+
 ### Overview
 
 Creating EDI documents from scratch allows you to exchange EDI with any trading partner that is EDI-compliant.   
