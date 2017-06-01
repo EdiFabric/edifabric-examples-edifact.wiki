@@ -1,3 +1,5 @@
+## This wiki refers to version 7.3.0 only. For the latest please visit www.edifabric.com
+
 ### Overview  
 
 It is essential that valid documents are exchanged between trading partners. Accuracy is one of the benefits that EDI provides over paper document processing and estimates suggest that providing accurate data results in 30% faster delivery time.  
