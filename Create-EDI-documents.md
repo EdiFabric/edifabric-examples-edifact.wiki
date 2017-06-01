@@ -112,7 +112,3 @@ string edi = ediSegments.Aggregate("", (current, segment) => current + segment);
 string edi = ediSegments.Aggregate("", (current, segment) => current + segment + 
 YourPostFix);
 ```  
-
-### Sample code
-
-Please visit the [SDK](https://github.com/DonZoeggerle/ediFabric.Sdk.ObjectToEdi) for working samples.
